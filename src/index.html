@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio. | Interactive Dark Portfolio</title>
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .font-grotesk {
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        /* TEMA SPACE GLASSMORPHISM (Dark Violet & Pink) */
+        :root {
+            --primary: #e2e8f0;
+            --primary-light: #cbd5e1;
+            --primary-soft: #0f172a;
+            --gradient-start: #e2e8f0;
+            --gradient-end: #94a3b8;
+            --sidebar-bg: #111111;
+            --card-border: rgba(255, 255, 255, 0.15);
+            --shadow-sm: 0 8px 25px rgba(255, 255, 255, 0.06);
+            --shadow-md: 0 15px 35px -8px rgba(255, 255, 255, 0.12);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* === SIDEBAR DENGAN BORDER TEGAS & SHADOW === */
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 4px 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Nav Link */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            transform: translateX(6px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), #94a3b8);
+            transition: width 0.35s ease;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 60%;
+        }
+
+        /* === KONTEN CARD DENGAN BORDER LEMBUT & BACKGROUND PUTIH === */
+        .content-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        /* Glow hijau halus di background (tidak mengganggu layout) */
+        .bg-glow {
+            position: fixed;
+            top: -20%;
+            right: -5%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-glow-left {
+            position: fixed;
+            bottom: -20%;
+            left: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Border gradient animasi hijau */
+        .border-gradient {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1, #94a3b8, #e2e8f0);
+            background-size: 300% 300%;
+            animation: gradientShift 6s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .section-title {
+            font-size: 11px;
+            letter-spacing: 0.5em;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            box-shadow: 0 8px 18px -6px rgba(255, 255, 255, 0.4);
+            transition: all 0.3s;
+            color: black !important;
+            font-weight: 800;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px -5px #e2e8f0;
+        }
+
+        .section-spacing {
+            margin-bottom: 6rem;
+            scroll-margin-top: 5rem;
+        }
+
+        .hero-spacing {
+            min-height: calc(100vh - 2rem);
+        }
+
+        .img-zoom {
+            transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .group:hover .img-zoom {
+            transform: scale(1.05);
+        }
+
+        .breathing-avatar {
+            width: 110px;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* MAIN CONTENT TIDAK TABRAKAN */
+        main {
+            background: transparent;
+        }
+
+        .separator-light {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        /* Sertifikat cards */
+        .cert-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s;
+        }
+
+        .cert-card:hover {
+            border-color: #e2e8f0;
+            box-shadow: 0 10px 20px -8px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom badge warna hijau */
+        .green-badge {
+            background: #e2e8f0;
+            color: black;
+        }
+
+        /* Fixed Assistant Container */
+        .assistant-container {
+            position: fixed;
+            bottom: -10px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(250px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .assistant-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fixed Assistant Image */
+        .fixed-assistant {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scaleX(-1);
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        /* Chat Bubble */
+        .chat-bubble {
+            position: absolute;
+            bottom: 190px;
+            right: 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            color: black;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+            white-space: nowrap;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            pointer-events: none;
+        }
+
+        .assistant-container:hover .chat-bubble {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            animation: none;
+        }
+
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 15px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 0 solid transparent;
+            border-top: 8px solid #94a3b8;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            gap: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 4px;
+            background: transparent;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            color: black;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: #e2e8f0;
+        }
+
+        /* === MODERN KECE ACCENTS === */
+        /* Custom Cursor */
+        @media (pointer: fine) {
+
+            body,
+            a,
+            button,
+            .cursor-tracker {
+                cursor: none !important;
+            }
+        }
+
+        @media (pointer: coarse) {
+
+            .custom-cursor,
+            .cursor-dot {
+                display: none !important;
+            }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(247, 0, 255, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #f700ff;
+        }
+
+        /* Cinematic Noise Texturing */
+        .noise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden overflow-hidden h-screen" id="mainBody">
+
+    <!-- SPLASH WELCOME OVERLAY -->
+    <div id="welcomeSplashOverlay"
+        class="fixed inset-0 z-[20000] flex items-center justify-center bg-black/95 backdrop-blur-2xl transition-all duration-700">
+        <!-- Accent Glows -->
+        <div class="absolute w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative w-[90%] max-w-sm bg-[#050505] border border-white/20 rounded-3xl p-10 text-center shadow-[0_0_80px_rgba(255,255,255,0.05)] transform scale-100 transition-transform duration-700"
+            id="welcomeSplashCard">
+            <!-- Icon -->
+            <div
+                class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-white/20 shadow-inner">
+                <i class="fa-solid fa-layer-group text-4xl text-white"></i>
+            </div>
+
+            <h2 class="text-3xl font-black text-white mb-2 font-grotesk tracking-tighter" id="welcomeSplashTitle">
+                Selamat Datang<span class="text-gray-400">.</span></h2>
+            <p class="text-[12px] text-gray-400 mb-8 leading-relaxed" id="welcomeSplashDesc">Selamat datang di
+                Portofolio Interaktif Dzikral. Silakan pilih bahasa Anda untuk melanjutkan.</p>
+
+            <!-- Language Selection Blocks -->
+            <div class="flex justify-center gap-3 mb-8">
+                <button onclick="setWelcomeLanguage('id')"
+                    class="welcome-lang-btn px-5 py-2 bg-white text-black font-bold text-[11px] rounded-full uppercase tracking-wider transition-all shadow-md shadow-white/20">ID</button>
+                <button onclick="setWelcomeLanguage('en')"
+                    class="welcome-lang-btn px-5 py-2 bg-transparent border border-white/20 text-gray-400 font-bold text-[11px] rounded-full uppercase tracking-wider transition-all hover:bg-white/10 hover:text-white">EN</button>
+                <button onclick="setWelcomeLanguage('zh')"
+                    class="welcome-lang-btn px-5 py-2 bg-transparent border border-white/20 text-gray-400 font-bold text-[11px] rounded-full uppercase tracking-wider transition-all hover:bg-white/10 hover:text-white">ZH</button>
+            </div>
+
+            <button onclick="enterPortfolio()"
+                class="w-full btn-primary block py-4 mx-auto rounded-full text-[11px] font-bold uppercase tracking-widest text-center shadow-lg hover:-translate-y-1 transition-transform cursor-pointer">
+                Masuk Portofolio
+            </button>
+        </div>
+    </div>
+
+    <!-- KECE MODERN ELEMENTS -->
+    <div class="noise-bg"></div>
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- FIXED ASSISTANT WITH CHAT BUBBLE -->
+    <div class="assistant-container cursor-pointer hover:scale-105 transition-transform"
+        onclick="toggleAssistantModal()">
+        <img src="image/medepan.png" alt="Assistant" class="fixed-assistant pointer-events-none">
+        <div class="chat-bubble pointer-events-none" data-i18n="chat-bubble">HI!</div>
+    </div>
+
+    <!-- ASSISTANT MODAL OVERLAY -->
+    <div id="assistantModal"
+        class="fixed inset-0 z-[10000] opacity-0 pointer-events-none transition-opacity duration-500 flex items-center justify-center">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md cursor-pointer" onclick="toggleAssistantModal()">
+        </div>
+
+        <!-- Modal Card -->
+        <div class="relative w-[90%] max-w-sm bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 shadow-[0_0_50px_rgba(255,255,255,0.05)] transform scale-95 transition-transform duration-500"
+            id="assistantModalCard">
+            <!-- Close Button -->
+            <button onclick="toggleAssistantModal()"
+                class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex flex-col items-center text-center">
+                <div
+                    class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 border border-white/20 shadow-inner overflow-hidden relative">
+                    <img src="image/medepan.png" alt="Avatar" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 font-grotesk" data-i18n="assistant-help">Ada yang bisa
+                    dibantu?</h3>
+                <p class="text-[11px] text-gray-400 mb-6 leading-relaxed" data-i18n="assistant-desc">Silakan cari data
+                    spesifik atau hubungi saya secara langsung lewat kontak tersedia.</p>
+
+                <!-- Search Bar -->
+                <div class="w-full relative mb-6 group">
+                    <i
+                        class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-white transition"></i>
+                    <input type="text" id="assistantSearchInput" onkeydown="handleAssistantSearch(event)"
+                        placeholder="Ketik (misal: 'Skill', 'Project') & Enter..."
+                        class="w-full bg-white/5 border border-white/10 text-white text-[11px] rounded-full py-3.5 pl-10 pr-4 focus:outline-none focus:border-white focus:bg-white/10 transition placeholder-gray-500 shadow-inner">
+                    <p id="assistantSearchError"
+                        class="absolute -bottom-5 w-full text-center text-red-500 font-bold text-[9px] opacity-0 transition-opacity">
+                        Kategori tidak ditemukan!</p>
+                </div>
+
+                <!-- Contact Us Button -->
+                <a href="#contact" onclick="toggleAssistantModal()"
+                    class="w-full btn-primary block py-3.5 rounded-full text-[10px] font-bold uppercase tracking-widest text-center shadow-lg hover:-translate-y-1 transition-transform">Contact
+                    Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOW BACKGROUND HIJAU (tidak mengganggu layout) -->
+    <div class="bg-glow"></div>
+    <div class="bg-glow-left"></div>
+
+    <!-- === SIDEBAR DENGAN LEBAR TETAP & JARAK AMAN === -->
+    <!-- MOBILE TOGGLE BUTTON -->
+    <button onclick="toggleSidebar()"
+        class="fixed top-6 left-6 z-[60] lg:hidden w-10 h-10 bg-[#111111] border border-white/20 rounded-full flex items-center justify-center text-white shadow-lg backdrop-blur-md">
+        <i class="fa-solid fa-bars text-sm"></i>
+    </button>
+
+    <!-- MOBILE OVERLAY -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[40] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+    </div>
+
+    <aside id="mainSidebar"
+        class="fixed left-0 top-0 h-screen w-80 glass-sidebar flex flex-col py-10 px-7 z-50 border-r border-[rgba(255, 255, 255, 0.1)] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 bg-[#050505] lg:bg-transparent">
+        <div class="mb-12 pl-1">
+            <div class="text-3xl font-black tracking-tighter flex items-center gap-1 text-[#ffffff]">
+                Portfolio<span class="text-[#e2e8f0]">.</span>
+            </div>
+            <div class="flex items-center gap-2 mt-4">
+                <div class="w-6 h-[2px] bg-[#e2e8f0] rounded-full"></div>
+                <p class="text-[10px] font-bold text-gray-400/70 tracking-[0.2em] uppercase" data-i18n="job-title">UI/UX
+                    Designer</p>
+            </div>
+        </div>
+
+        <nav class="w-full flex-1 space-y-5 pl-1">
+            <a href="#home" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-home">01. Beranda</a>
+            <a href="#about" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-about">02. Tentang</a>
+            <a href="#journey" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-journey">03. Pendidikan</a>
+            <a href="#skills" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-skills">04. Keahlian</a>
+            <a href="#experience" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-experience">05. Pengalaman</a>
+            <a href="#projects" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-projects">06. Projek</a>
+            <a href="#contact" class="nav-link block text-[11px] font-semibold uppercase tracking-[0.2em] py-1"
+                data-i18n="nav-contact">07. Kontak</a>
+        </nav>
+
+
+        <div class="pt-12 space-y-6 pl-1">
+
+            <!-- Language Switcher -->
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="id">ID</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+            </div>
+
+            <div class="flex gap-6 text-gray-400/80">
+                <a href="#" class="hover:text-[#e2e8f0] transition text-xl"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-[#e2e8f0] transition text-xl"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-[#e2e8f0] transition text-xl"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <a href="tel:+6281542561606"
+                class="btn-primary block text-center text-white py-3 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full"
+                data-i18n="contact-btn">Hubungi Sekarang</a>
+        </div>
+    </aside>
+
+    <!-- === MAIN CONTENT - LEBAR DIHITUNG AGAR TIDAK BERTABRAKAN DENGAN SIDEBAR === -->
+    <main class="w-full lg:ml-80 lg:w-[calc(100%-20rem)] min-h-screen px-6 md:px-12 lg:px-16 py-24 md:py-20 lg:py-14">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="hero-spacing flex flex-col justify-center mb-16">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+                <div class="relative group shrink-0">
+                    <!-- Deep Space/Black Blur Effect for photo -->
+                    <div class="absolute -inset-6 bg-[#000000] rounded-full opacity-80 blur-[24px]"></div>
+                    <!-- Minimalist sleek modern rings -->
+                    <div
+                        class="absolute -inset-3 border border-white/10 border-dashed rounded-full animate-[spin_25s_linear_infinite]">
+                    </div>
+                    <div
+                        class="absolute -inset-1.5 border border-white/5 rounded-full animate-[spin_15s_linear_infinite] direction-reverse">
+                    </div>
+
+                    <div
+                        class="relative w-60 h-60 lg:w-80 lg:h-80 rounded-full bg-black/40 backdrop-blur-md p-2 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden border border-white/20">
+                        <img src="image/potogw.png" alt="Dzikral"
+                            class="w-full h-full rounded-full object-cover group-hover:scale-110 transition-all duration-700">
+                    </div>
+                    <!-- Black themed badge -->
+                    <div id="openToWorkBadge"
+                        class="absolute -bottom-2 -right-2 bg-black/80 backdrop-blur-md border border-white/20 rounded-full py-2 px-4 flex items-center gap-2 shadow-[0_4px_15px_rgba(0,0,0,0.5)] cursor-tracker">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-300 opacity-70"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                        </span>
+                        <span class="text-[8px] font-bold text-[#ffffff] uppercase tracking-wider"
+                            data-i18n="open-to-work">Open To Work</span>
+                    </div>
+                </div>
+
+
+                <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div
+                        class="flex items-center gap-3 mb-5 bg-white/5 backdrop-blur-md/90 backdrop-blur-sm px-5 py-1.5 rounded-full shadow-sm border border-white/10">
+                        <span class="h-[1px] w-6 bg-[#e2e8f0]"></span>
+                        <span class="text-[9px] font-bold uppercase tracking-[0.3em] text-[#e2e8f0]"
+                            data-i18n="designer-badge">Creative Designer</span>
+                    </div>
+
+                    <h1
+                        class="text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] tracking-tighter mb-6 text-[#ffffff]">
+                        Dzikral <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#e2e8f0] to-[#cbd5e1]">Isa
+                            Fadli.</span>
+                    </h1>
+
+                    <p class="text-base md:text-lg text-[#94a3b8] font-light leading-relaxed max-w-xl border-l-2 border-[#e2e8f0] pl-6"
+                        data-i18n="hero-desc">
+                        Merancang antarmuka digital yang <span class="text-[#ffffff] font-medium">intuitif &
+                            berkarakter</span>.
+                        Mengubah ide kompleks menjadi pengalaman visual yang mengesankan.
+                    </p>
+
+                    <div class="flex gap-4 mt-8">
+                        <a href="https://drive.google.com/file/d/1hlO8zLDJu6BZwuPL9sF9N8EAJnbuerBb/view?usp=sharing"
+                            class="px-6 py-3 bg-[#e2e8f0] text-black font-bold text-xs rounded-full hover:bg-[#94a3b8] shadow-md shadow-white/20 transition"
+                            target="_blank" rel="noopener noreferrer" data-i18n="hero-cv">Download CV</a>
+                        <a href="#contact"
+                            class="px-6 py-3 border border-white/20 text-[#94a3b8] text-xs font-bold rounded-full hover:border-[#e2e8f0] hover:text-[#e2e8f0] bg-white/5 backdrop-blur-md transition"
+                            data-i18n="hero-contact">Hubungi Saya</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section-spacing">
+            <div class="mb-8">
+                <span class="section-title" data-i18n="about-title">02. Tentang Saya</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 content-card p-8">
+                    <p class="text-lg lg:text-2xl leading-relaxed text-[#94a3b8] font-light" data-i18n="about-desc">
+                        Saya memiliki keahlian dalam menggunakan <span class="text-[#e2e8f0] font-semibold">Figma, Adobe
+                            Suite, dan CapCut</span> untuk merancang pengalaman web dan aplikasi mobile yang berpusat
+                        pada pengguna.
+                    </p>
+                    <p class="mt-6 text-gray-400/70 leading-relaxed italic border-l-2 border-[#e2e8f0] pl-5"
+                        data-i18n="about-quote">
+                        "Desain yang baik adalah desain yang tidak perlu dijelaskan."
+                    </p>
+                </div>
+                <div class="lg:col-span-4 flex flex-col gap-5">
+                    <div class="flex-1 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-sm">
+                        <span
+                            class="text-[10px] font-bold text-[#e2e8f0] uppercase tracking-widest mb-2 block">Focus</span>
+                        <h4 class="text-[#ffffff] font-bold text-xl" data-i18n="about-focus">Rekayasa Perangkat Lunak
+                        </h4>
+                    </div>
+                    <div class="flex-1 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-sm">
+                        <span
+                            class="text-[10px] font-bold text-[#e2e8f0] uppercase tracking-widest mb-2 block">Goal</span>
+                        <h4 class="text-[#ffffff] font-bold text-xl" data-i18n="about-goal">UI UX Designer</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="journey" class="section-spacing">
+            <div class="mb-8"><span class="section-title" data-i18n="journey-title">03. Riwayat Pendidikan</span></div>
+            <div class="space-y-8">
+                <div class="content-card p-6 md:p-8">
+                    <div class="mb-5 overflow-hidden rounded-xl border border-white/10">
+                        <img src="image/idnpoto.jpg" alt="IDN School" class="w-full h-56 object-cover img-zoom">
+                    </div>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-5 gap-3">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#ffffff]" data-i18n="education-1-school">SMK IDN
+                                Boarding School Solo</h3>
+                            <div class="flex items-center gap-2 mt-1"><span class="w-6 h-[2px] bg-[#e2e8f0]"></span>
+                                <p class="text-[#e2e8f0] font-bold text-sm">RPL</p>
+                            </div>
+                        </div>
+                        <span class="text-gray-300 text-sm bg-white/5 backdrop-blur-sm px-3 py-1 rounded-full"
+                            data-i18n="education-1-year">2024 — 2027</span>
+                    </div>
+                    <p class="text-[#94a3b8]" data-i18n="education-1-desc">Fokus pada pengembangan perangkat lunak,
+                        logika pemrograman, dan arsitektur aplikasi modern.</p>
+                </div>
+                <div class="content-card p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-5 gap-3">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#ffffff]" data-i18n="education-2-school">SMP IDN
+                                Boarding School Solo</h3>
+                            <p class="text-[#e2e8f0] font-bold text-sm mt-1" data-i18n="education-2-desc">Eksplorasi
+                                Teknologi Dasar</p>
+                        </div>
+                        <span class="text-gray-300 text-sm bg-white/5 backdrop-blur-sm px-3 py-1 rounded-full"
+                            data-i18n="education-2-year">2021 — 2024</span>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4 mt-4">
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-xs uppercase">🎮 Game Dev</h4>
+                            <p class="text-xs text-[#94a3b8]">Scratch, Buildbox</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-xs uppercase">🎨 Graphic Design</h4>
+                            <p class="text-xs text-[#94a3b8]">Illustrator, Photoshop, Figma</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-xs uppercase">📱 Mobile</h4>
+                            <p class="text-xs text-[#94a3b8]">Android Studio</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <h3 class="text-2xl font-bold text-[#ffffff]" data-i18n="education-3-school">SD Negeri 1 Rempoah
+                        </h3>
+                        <span class="text-gray-300 text-sm bg-white/5 backdrop-blur-sm px-3 py-1 rounded-full"
+                            data-i18n="education-3-year">2015 — 2021</span>
+                    </div>
+                    <p class="text-[#94a3b8] mt-2">Membangun fondasi akademik yang kuat dan keterampilan dasar sebagai
+                        pijakan awal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section-spacing">
+            <div class="mb-8"><span class="section-title" data-i18n="skills-title">04. Keahlian</span></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="content-card p-8">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-3"><i
+                            class="fa-solid fa-code text-[#e2e8f0]"></i><span data-i18n="skills-technical">Technical
+                            Skills</span></h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">HTML
+                            & CSS</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">PHP
+                            & Laravel</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">MySQL</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">Figma</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">Adobe
+                            Suite</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">Video
+                            Editing</span>
+                        <span
+                            class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm border border-white/10">UI/UX</span>
+                    </div>
+                </div>
+                <div class="content-card p-8">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-3"><i
+                            class="fa-regular fa-heart text-[#e2e8f0]"></i><span data-i18n="skills-soft">Soft
+                            Skills</span></h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Leadership</span>
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Critical
+                            Thinking</span>
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Teamwork</span>
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Problem Solving</span>
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Fast Learner</span>
+                        <span class="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm">Creativity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section-spacing">
+            <div class="mb-10">
+                <span class="section-title" data-i18n="experience-title">05. Pengalaman Terbaru</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="content-card overflow-hidden flex flex-col h-full border-none shadow-lg">
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-[11px] font-bold text-[#ffffff] uppercase tracking-wider"
+                                data-i18n="experience-1-company">PT Gerbang NTB Emas</h4>
+                            <p class="text-[9px] text-gray-400 font-medium" data-i18n="experience-1-role">Internship</p>
+                        </div>
+                        <i class="fa-solid fa-ellipsis text-gray-300"></i>
+                    </div>
+
+                    <div class="aspect-square w-full overflow-hidden bg-white/5 backdrop-blur-sm">
+                        <img src="image/experience/gneex.jpeg" alt="Internship at GNE"
+                            class="w-full h-full object-cover img-zoom">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-1">
+                        <p class="text-xs leading-relaxed text-[#94a3b8] italic" data-i18n="experience-1-desc">
+                            "Sangat bersyukur bisa menyelesaikan program magang di PT GNE. Fokus pada UI/UX Design dan
+                            optimalisasi sistem web perusahaan."
+                        </p>
+                        <div class="mt-auto pt-4 flex justify-between items-center border-t border-white/10">
+                            <span class="text-[9px] text-gray-400/70 font-bold uppercase tracking-widest"
+                                data-i18n="experience-1-date">Februari 2026</span>
+                            <span
+                                class="text-[9px] px-2 py-0.5 bg-white/5 backdrop-blur-sm text-gray-400 rounded-full font-bold">Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card overflow-hidden flex flex-col h-full border-none shadow-lg">
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-[11px] font-bold text-[#ffffff] uppercase tracking-wider"
+                                data-i18n="experience-2-company">SMP N 4 Tengaran</h4>
+                            <p class="text-[9px] text-gray-400 font-medium" data-i18n="experience-2-role">Mengajar</p>
+                        </div>
+                        <i class="fa-solid fa-ellipsis text-gray-300"></i>
+                    </div>
+
+                    <div class="aspect-square w-full overflow-hidden bg-white/5 backdrop-blur-sm">
+                        <img src="image/experience/ngajar1.png" alt="Teaching at SMP N 4 Tengaran"
+                            class="w-full h-full object-cover img-zoom">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-1">
+                        <p class="text-xs leading-relaxed text-[#94a3b8] italic" data-i18n="experience-2-desc">
+                            "Berbagi ilmu kepada generasi muda di MAN 1 Ngawi. Mengajar desain digital dan fundamentals
+                            UI/UX untuk membentuk talenta baru."
+                        </p>
+                        <div class="mt-auto pt-4 flex justify-between items-center border-t border-white/10">
+                            <span class="text-[9px] text-gray-400/70 font-bold uppercase tracking-widest"
+                                data-i18n="experience-2-date">Januari 2026</span>
+                            <span
+                                class="text-[9px] px-2 py-0.5 bg-white/5 backdrop-blur-sm text-gray-400 rounded-full font-bold">Ongoing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card overflow-hidden flex flex-col h-full border-none shadow-lg">
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-[11px] font-bold text-[#ffffff] uppercase tracking-wider"
+                                data-i18n="experience-3-company">IDN Magazine</h4>
+                            <p class="text-[9px] text-gray-400 font-medium" data-i18n="experience-3-role">Lead Designer
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-ellipsis text-gray-300"></i>
+                    </div>
+
+                    <div class="aspect-square w-full overflow-hidden bg-white/5 backdrop-blur-sm">
+                        <img src="image/experience/lawu.jpg" alt="IDN Magazine Vol.4"
+                            class="w-full h-full object-cover img-zoom">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-1">
+                        <p class="text-xs leading-relaxed text-[#94a3b8] italic" data-i18n="experience-3-desc">
+                            "Memimpin tim desain untuk menghasilkan IDN Magazine Edition 4. Layout inovatif dan visual
+                            storytelling yang menarik perhatian pembaca."
+                        </p>
+                        <div class="mt-auto pt-4 flex justify-between items-center border-t border-white/10">
+                            <span class="text-[9px] text-gray-400/70 font-bold uppercase tracking-widest"
+                                data-i18n="experience-3-date">Desember 2025</span>
+                            <span
+                                class="text-[9px] px-2 py-0.5 bg-white/5 backdrop-blur-sm text-gray-400 rounded-full font-bold">Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS & CERTIF -->
+        <section id="projects" class="section-spacing">
+            <div class="mb-8"><span class="section-title" data-i18n="projects-title">06. Projek & Sertifikasi</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <div class="content-card p-6">
+                    <h3 class="text-2xl font-bold text-[#ffffff]" data-i18n="project-1">Salahudin Library</h3>
+                    <p class="text-[#94a3b8]" data-i18n="project-1-desc">Perancangan antarmuka perpustakaan digital.</p>
+                </div>
+                <div class="content-card p-6">
+                    <h3 class="text-2xl font-bold text-[#ffffff]" data-i18n="project-2">IDN Magazine Vol.4</h3>
+                    <p class="text-[#94a3b8]" data-i18n="project-2-desc">Desainer utama majalah edisi spesial.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-8">
+                <div class="cert-card"><img src="image/serhtml.png" class="h-32 w-full object-cover">
+                    <div class="p-4">
+                        <p class="text-[#e2e8f0] text-xs font-bold">Sololearn</p>
+                        <h4>CSS</h4>
+                    </div>
+                </div>
+                <div class="cert-card"><img src="image/serhtml.png" class="h-32 w-full object-cover">
+                    <div class="p-4">
+                        <p class="text-[#e2e8f0] text-xs font-bold">Sololearn</p>
+                        <h4>HTML</h4>
+                    </div>
+                </div>
+                <div class="cert-card"><img src="image/dicoding01.png" class="h-32 w-full object-cover">
+                    <div class="p-4">
+                        <p class="text-[#e2e8f0] text-xs font-bold">Dicoding</p>
+                        <h4>Dasar AI</h4>
+                    </div>
+                </div>
+                <div class="cert-card"><img src="image/agoda01.png" class="h-32 w-full object-cover">
+                    <div class="p-4">
+                        <p class="text-[#e2e8f0] text-xs font-bold">Agoda</p>
+                        <h4>Linux Fundamental</h4>
+                    </div>
+                </div>
+                <div class="cert-card"><img src="image/idn01.png" class="h-32 w-full object-cover">
+                    <div class="p-4">
+                        <p class="text-[#e2e8f0] text-xs font-bold">ID-Networkers</p>
+                        <h4>Dart Dasar</h4>
+                    </div>
+                </div>
+                <div class="cert-card border-[#e2e8f0]"><img src="image/gne.jpeg" class="h-32 w-full object-cover">
+                    <div class="p-4"><span
+                            class="bg-[#e2e8f0] text-black text-[8px] px-2 py-0.5 rounded-full">Verified</span>
+                        <p class="text-[#e2e8f0] text-xs font-bold mt-1">Internship</p>
+                        <h4>GNE NTB</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-16 text-center">
+            <span class="section-title" data-i18n="contact-section-title">07. Mari Berkolaborasi</span>
+            <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"
+                class="block text-6xl md:text-8xl font-black text-[#ffffff] hover:text-[#e2e8f0] transition mt-8"
+                data-i18n="contact-hello">SAY HELLO.</a>
+            <div
+                class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-4 text-[#e2e8f0]/80 text-[10px] font-bold uppercase tracking-widest">
+                <span data-i18n="contact-location">Solo, Indonesia</span> <span data-i18n="contact-phone">+62 815 4256
+                    1606</span> <span data-i18n="contact-social">@dzikral</span>
+            </div>
+        </section>
+        <footer
+            class="mt-10 pt-6 border-t border-white/10/60 text-center text-[9px] text-gray-400/70 uppercase tracking-[0.3em]"
+            data-i18n="footer">© 2026 Dzikral Isa Fadli</footer>
+    </main>
+
+    <script>
+        (function () {
+            // --- Custom Cursor Logic ---
+            if (window.matchMedia('(pointer: fine)').matches) {
+                const cursor = document.getElementById('customCursor');
+                const cursorDot = document.getElementById('cursorDot');
+
+                let mouseX = 0, mouseY = 0;
+                let cursorX = 0, cursorY = 0;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    cursorDot.style.left = mouseX + 'px';
+                    cursorDot.style.top = mouseY + 'px';
+                });
+
+                function animateCursor() {
+                    let distX = mouseX - cursorX;
+                    let distY = mouseY - cursorY;
+                    cursorX += distX * 0.15;
+                    cursorY += distY * 0.15;
+                    cursor.style.left = cursorX + 'px';
+                    cursor.style.top = cursorY + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+
+                // Hover interactions
+                document.querySelectorAll('a, button, .nav-link, .content-card, .cert-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.style.width = '60px';
+                        cursor.style.height = '60px';
+                        cursor.style.backgroundColor = 'rgba(247, 0, 255, 0.1)';
+                        cursor.style.borderColor = '#f700ff';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.style.width = '36px';
+                        cursor.style.height = '36px';
+                        cursor.style.backgroundColor = 'transparent';
+                        cursor.style.borderColor = 'rgba(247, 0, 255, 0.7)';
+                    });
+                });
+            }
+
+            if (window.location.hash) history.pushState("", document.title, window.location.pathname);
+            document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
+            updateActiveNav('home');
+
+            // Show assistant after page loads
+            window.addEventListener('load', () => {
+                const assistantContainer = document.querySelector('.assistant-container');
+                if (assistantContainer) {
+                    setTimeout(() => {
+                        assistantContainer.classList.add('show');
+                    }, 300);
+                }
+            });
+        })();
+        function updateActiveNav(id) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(s => {
+                const top = s.offsetTop - 200;
+                if (scrollY >= top) current = s.getAttribute('id');
+            });
+            updateActiveNav(current || 'home');
+        });
+        const observer = new IntersectionObserver((e) => {
+            e.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(s => {
+            s.style.opacity = '0';
+            s.style.transform = 'translateY(25px)';
+            s.style.transition = 'all 0.7s ease';
+            observer.observe(s);
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    updateActiveNav(this.getAttribute('href').substring(1));
+
+                    // Close sidebar on mobile after clicking
+                    if (window.innerWidth < 1024) {
+                        const sidebar = document.getElementById('mainSidebar');
+                        if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
+                            toggleSidebar();
+                        }
+                    }
+                }
+            });
+        });
+
+        // Toggle Sidebar Logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                // Open sidebar
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                // Close sidebar
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // Splash Welcome Logic
+        let selectedWelcomeLang = 'id';
+        function setWelcomeLanguage(lang) {
+            selectedWelcomeLang = lang;
+            const buttons = document.querySelectorAll('.welcome-lang-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase() === lang.toLowerCase()) {
+                    btn.className = "welcome-lang-btn px-5 py-2 bg-white text-black font-bold text-[11px] rounded-full uppercase tracking-wider transition-all shadow-md shadow-white/20";
+                } else {
+                    btn.className = "welcome-lang-btn px-5 py-2 bg-transparent border border-white/20 text-gray-400 font-bold text-[11px] rounded-full uppercase tracking-wider transition-all hover:bg-white/10 hover:text-white";
+                }
+            });
+            const h2 = document.getElementById('welcomeSplashTitle');
+            const p = document.getElementById('welcomeSplashDesc');
+            const enterBtn = document.querySelector('#welcomeSplashCard .btn-primary');
+
+            if (lang === 'id') {
+                h2.innerHTML = 'Selamat Datang<span class="text-gray-400">.</span>';
+                p.innerHTML = 'Selamat datang di Portofolio Interaktif Dzikral. Silakan pilih bahasa Anda untuk melanjutkan.';
+                enterBtn.innerHTML = 'Masuk Portofolio';
+            } else if (lang === 'en') {
+                h2.innerHTML = 'Welcome<span class="text-gray-400">.</span>';
+                p.innerHTML = 'Welcome to Dzikral\'s Interactive Portfolio. Please select your preferred language.';
+                enterBtn.innerHTML = 'Enter Portfolio';
+            } else if (lang === 'zh') {
+                h2.innerHTML = '欢迎<span class="text-gray-400">.</span>';
+                p.innerHTML = '欢迎来到 Dzikral 的交互式作品集。请选择语言。';
+                enterBtn.innerHTML = '进入作品集';
+            }
+
+            if (typeof setLanguage === 'function') setLanguage(lang);
+        }
+
+        function enterPortfolio() {
+            const overlay = document.getElementById('welcomeSplashOverlay');
+            const card = document.getElementById('welcomeSplashCard');
+            const body = document.getElementById('mainBody');
+
+            card.classList.remove('scale-100');
+            card.classList.add('scale-75', 'opacity-0');
+            overlay.classList.remove('backdrop-blur-2xl', 'bg-black/95');
+            overlay.classList.add('bg-black/0', 'backdrop-blur-none');
+
+            // Allow scrolling
+            body.classList.remove('overflow-hidden', 'h-screen');
+
+            // Auto scroll to home section
+            const homeSection = document.getElementById('home');
+            if (homeSection) {
+                homeSection.scrollIntoView({ behavior: 'instant' });
+                if (typeof updateActiveNav === 'function') updateActiveNav('home');
+            }
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                // Ensure intro animations re-trigger because they might have fired behind the overlay
+                document.querySelectorAll('section').forEach(s => {
+                    s.style.opacity = '1';
+                    s.style.transform = 'translateY(0)';
+                });
+            }, 700);
+        }
+
+        // Handle Assistant Search 
+        function handleAssistantSearch(event) {
+            if (event.key !== 'Enter') return;
+            const query = event.target.value.toLowerCase().trim();
+            const errorText = document.getElementById('assistantSearchError');
+
+            // Map keywords to section IDs
+            const keywordMap = {
+                'home': ['beranda', 'home', 'dzikral', 'nama', 'cv', 'profil'],
+                'about': ['tentang', 'about', 'designer', 'ui/ux', 'tujuan'],
+                'journey': ['pendidikan', 'sekolah', 'journey', 'smp', 'smk', 'sd', 'riwayat'],
+                'skills': ['skill', 'keahlian', 'kemampuan', 'html', 'css', 'figma', 'adobe', 'technical', 'soft'],
+                'experience': ['pengalaman', 'magang', 'experience', 'kerja', 'idn', 'guru', 'gne'],
+                'projects': ['projek', 'project', 'sertifikat', 'certificate', 'karya', 'buku', 'salahudin'],
+                'contact': ['kontak', 'contact', 'hubung', 'whatsapp', 'email', 'wa']
+            };
+
+            let targetId = null;
+            for (const [sectionId, keywords] of Object.entries(keywordMap)) {
+                if (keywords.some(kw => query.includes(kw))) {
+                    targetId = sectionId;
+                    break;
+                }
+            }
+
+            if (targetId) {
+                // Success
+                errorText.classList.add('opacity-0');
+                toggleAssistantModal();
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                    // Optional subtle flash highlight
+                    const origBg = targetEl.style.backgroundColor;
+                    targetEl.style.transition = 'background-color 0.4s ease';
+                    targetEl.style.backgroundColor = 'rgba(255,255,255,0.06)';
+                    setTimeout(() => targetEl.style.backgroundColor = origBg, 1200);
+                }
+                event.target.value = ''; // clear input
+            } else if (query !== '') {
+                // Not found
+                errorText.classList.remove('opacity-0');
+                setTimeout(() => errorText.classList.add('opacity-0'), 3000);
+            }
+        }
+
+        // Assistant Modal Toggle Logic
+        function toggleAssistantModal() {
+            const modal = document.getElementById('assistantModal');
+            const card = document.getElementById('assistantModalCard');
+
+            if (modal.classList.contains('opacity-0')) {
+                // Open
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            } else {
+                // Close
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                card.classList.remove('scale-100');
+                card.classList.add('scale-95');
+            }
+        }
+
+        // Cursor tracking for Open To Work badge
+        const openToWorkBadge = document.getElementById('openToWorkBadge');
+        let resetTimeout2;
+
+        document.addEventListener('mousemove', (e) => {
+            if (!openToWorkBadge) return;
+
+            // Get window center
+            const windowCenterX = window.innerWidth / 2;
+            const windowCenterY = window.innerHeight / 2;
+
+            // Calculate mouse offset from center (-1 to 1)
+            const offsetX = (e.clientX - windowCenterX) / windowCenterX;
+            const offsetY = (e.clientY - windowCenterY) / windowCenterY;
+
+            // Apply transform with limits (max 15px movement)
+            const moveX = offsetX * 15;
+            const moveY = offsetY * 15;
+
+            openToWorkBadge.style.transform = `translate(${moveX}px, ${moveY}px)`;
+
+            // Clear existing timeout
+            clearTimeout(resetTimeout2);
+
+            // Reset position after cursor stops moving (500ms)
+            resetTimeout2 = setTimeout(() => {
+                openToWorkBadge.style.transform = 'translate(0, 0)';
+            }, 500);
+        });
+
+        // ===== LANGUAGE SWITCHER =====
+        const translations = {
+            id: {
+                'contact-btn': 'Hubungi Sekarang',
+                'nav-home': '01. Beranda',
+                'nav-about': '02. Tentang',
+                'nav-journey': '03. Pendidikan',
+                'nav-skills': '04. Keahlian',
+                'nav-experience': '05. Pengalaman',
+                'nav-projects': '06. Projek',
+                'nav-contact': '07. Kontak',
+                'chat-bubble': 'HI!',
+                'job-title': 'UI/UX Designer',
+                'designer-badge': 'Creative Designer',
+                'hero-desc': 'Merancang antarmuka digital yang intuitif & berkarakter. Mengubah ide kompleks menjadi pengalaman visual yang mengesankan.',
+                'hero-cv': 'Download CV',
+                'hero-contact': 'Hubungi Saya',
+                'open-to-work': 'Open To Work',
+                'about-title': '02. Tentang Saya',
+                'about-desc': 'Saya memiliki keahlian dalam menggunakan Figma, Adobe Suite, dan CapCut untuk merancang pengalaman web dan aplikasi mobile yang berpusat pada pengguna.',
+                'about-quote': '"Desain yang baik adalah desain yang tidak perlu dijelaskan."',
+                'about-focus': 'Rekayasa Perangkat Lunak',
+                'about-goal': 'UI UX Designer',
+                'journey-title': '03. Riwayat Pendidikan',
+                'education-1-school': 'SMK IDN Boarding School Solo',
+                'education-1-major': 'RPL',
+                'education-1-year': '2024 — 2027',
+                'education-1-desc': 'Fokus pada pengembangan perangkat lunak, logika pemrograman, dan arsitektur aplikasi modern.',
+                'education-2-school': 'SMP IDN Boarding School Solo',
+                'education-2-desc': 'Eksplorasi Teknologi Dasar',
+                'education-2-year': '2021 — 2024',
+                'education-3-school': 'SD Negeri 1 Rempoah',
+                'education-3-year': '2015 — 2021',
+                'skills-title': '04. Keahlian',
+                'skills-technical': 'Technical Skills',
+                'skills-soft': 'Soft Skills',
+                'experience-title': '05. Pengalaman Terbaru',
+                'experience-1-company': 'PT Gerbang NTB Emas',
+                'experience-1-role': 'Internship',
+                'experience-1-desc': '"Sangat bersyukur bisa menyelesaikan program magang di PT GNE. Fokus pada UI/UX Design dan optimalisasi sistem web perusahaan."',
+                'experience-1-date': 'Februari 2026',
+                'experience-2-company': 'MAN 1 Ngawi',
+                'experience-2-role': 'Mengajar',
+                'experience-2-desc': '"Berbagi ilmu kepada generasi muda di MAN 1 Ngawi. Mengajar desain digital dan fundamentals UI/UX untuk membentuk talenta baru."',
+                'experience-2-date': 'Januari 2026',
+                'experience-3-company': 'IDN Magazine',
+                'experience-3-role': 'Lead Designer',
+                'experience-3-desc': '"Memimpin tim desain untuk menghasilkan IDN Magazine Edition 4. Layout inovatif dan visual storytelling yang menarik perhatian pembaca."',
+                'experience-3-date': 'Desember 2025',
+                'projects-title': '06. Projek & Sertifikasi',
+                'project-1': 'Salahudin Library',
+                'project-1-desc': 'Perancangan antarmuka perpustakaan digital.',
+                'project-2': 'IDN Magazine Vol.4',
+                'project-2-desc': 'Desainer utama majalah edisi spesial.',
+                'contact-section-title': '07. Mari Berkolaborasi',
+                'contact-hello': 'SAY HELLO.',
+                'contact-location': 'Solo, Indonesia',
+                'contact-phone': '+62 815 4256 1606',
+                'contact-social': '@dzikral',
+                'footer': '© 2026 Dzikral Isa Fadli'
+            },
+            en: {
+                'contact-btn': 'Contact Me',
+                'nav-home': '01. Home',
+                'nav-about': '02. About',
+                'nav-journey': '03. Education',
+                'nav-skills': '04. Skills',
+                'nav-experience': '05. Experience',
+                'nav-projects': '06. Projects',
+                'nav-contact': '07. Contact',
+                'chat-bubble': 'HI!',
+                'job-title': 'UI/UX Designer',
+                'designer-badge': 'Creative Designer',
+                'hero-desc': 'Designing intuitive and characterful digital interfaces. Transforming complex ideas into impressive visual experiences.',
+                'hero-cv': 'Download CV',
+                'hero-contact': 'Contact Me',
+                'open-to-work': 'Open To Work',
+                'about-title': '02. About Me',
+                'about-desc': 'I have expertise in using Figma, Adobe Suite, and CapCut to design user-centered web and mobile app experiences.',
+                'about-quote': '"Good design is design that doesn\'t need explanation."',
+                'about-focus': 'Software Engineering',
+                'about-goal': 'UI UX Designer',
+                'journey-title': '03. Education History',
+                'education-1-school': 'SMK IDN Boarding School Solo',
+                'education-1-major': 'RPL',
+                'education-1-year': '2024 — 2027',
+                'education-1-desc': 'Focus on software development, programming logic, and modern application architecture.',
+                'education-2-school': 'SMP IDN Boarding School Solo',
+                'education-2-desc': 'Basic Technology Exploration',
+                'education-2-year': '2021 — 2024',
+                'education-3-school': 'SD Negeri 1 Rempoah',
+                'education-3-year': '2015 — 2021',
+                'skills-title': '04. Skills',
+                'skills-technical': 'Technical Skills',
+                'skills-soft': 'Soft Skills',
+                'experience-title': '05. Latest Experience',
+                'experience-1-company': 'PT Gerbang NTB Emas',
+                'experience-1-role': 'Internship',
+                'experience-1-desc': '"I am very grateful to complete the internship program at PT GNE. Focus on UI/UX Design and web system optimization."',
+                'experience-1-date': 'February 2026',
+                'experience-2-company': 'MAN 1 Ngawi',
+                'experience-2-role': 'Teaching',
+                'experience-2-desc': '"Sharing knowledge with young generation at MAN 1 Ngawi. Teaching digital design and UI/UX fundamentals to shape new talents."',
+                'experience-2-date': 'January 2026',
+                'experience-3-company': 'IDN Magazine',
+                'experience-3-role': 'Lead Designer',
+                'experience-3-desc': '"Leading design team to produce IDN Magazine Edition 4. Innovative layout and visual storytelling that captures reader attention."',
+                'experience-3-date': 'December 2025',
+                'projects-title': '06. Projects & Certifications',
+                'project-1': 'Salahudin Library',
+                'project-1-desc': 'Designing digital library interface.',
+                'project-2': 'IDN Magazine Vol.4',
+                'project-2-desc': 'Main designer of special edition magazine.',
+                'contact-section-title': '07. Let\'s Collaborate',
+                'contact-hello': 'SAY HELLO.',
+                'contact-location': 'Solo, Indonesia',
+                'contact-phone': '+62 815 4256 1606',
+                'contact-social': '@dzikral',
+                'footer': '© 2026 Dzikral Isa Fadli'
+            },
+            zh: {
+                'contact-btn': '联系我',
+                'nav-home': '01. 首页',
+                'nav-about': '02. 关于',
+                'nav-journey': '03. 教育',
+                'nav-skills': '04. 技能',
+                'nav-experience': '05. 经历',
+                'nav-projects': '06. 项目',
+                'nav-contact': '07. 联系',
+                'chat-bubble': 'HI!',
+                'job-title': 'UI/UX 设计师',
+                'designer-badge': '创意设计师',
+                'hero-desc': '设计直观、有特色的数字界面。将复杂想法转化为令人印象深刻的视觉体验。',
+                'hero-cv': '下载简历',
+                'hero-contact': '联系我',
+                'open-to-work': '开放合作',
+                'about-title': '02. 关于我',
+                'about-desc': '我擅长使用 Figma、Adobe Suite 和 CapCut 来设计以用户为中心的网页和移动应用体验。',
+                'about-quote': '"好的设计是无需解释的设计。"',
+                'about-focus': '软件工程',
+                'about-goal': 'UI UX 设计师',
+                'journey-title': '03. 教育经历',
+                'education-1-school': 'SMK IDN Boarding School Solo',
+                'education-1-major': 'RPL',
+                'education-1-year': '2024 — 2027',
+                'education-1-desc': '专注于软件开发、编程逻辑和现代应用架构。',
+                'education-2-school': 'SMP IDN Boarding School Solo',
+                'education-2-desc': '基础技术探索',
+                'education-2-year': '2021 — 2024',
+                'education-3-school': 'SD Negeri 1 Rempoah',
+                'education-3-year': '2015 — 2021',
+                'skills-title': '04. 技能',
+                'skills-technical': '技术技能',
+                'skills-soft': '软技能',
+                'experience-title': '05. 最新经历',
+                'experience-1-company': 'PT Gerbang NTB Emas',
+                'experience-1-role': '实习',
+                'experience-1-desc': '"非常感谢能够完成 PT GNE 的实习计划。专注于 UI/UX 设计和网络系统优化。"',
+                'experience-1-date': '2026 年 2 月',
+                'experience-2-company': 'MAN 1 Ngawi',
+                'experience-2-role': '教学',
+                'experience-2-desc': '"与 MAN 1 Ngawi 的年轻一代分享知识。教授数字设计和 UI/UX 基础知识以培养新人才。"',
+                'experience-2-date': '2026 年 1 月',
+                'experience-3-company': 'IDN Magazine',
+                'experience-3-role': '首席设计师',
+                'experience-3-desc': '"领导设计团队制作 IDN Magazine 第 4 版。创新布局和视觉叙事吸引读者注意。"',
+                'experience-3-date': '2025 年 12 月',
+                'projects-title': '06. 项目与证书',
+                'project-1': 'Salahudin 图书馆',
+                'project-1-desc': '数字图书馆界面设计。',
+                'project-2': 'IDN Magazine Vol.4',
+                'project-2-desc': '特别版杂志主设计师。',
+                'contact-section-title': '07. 让我们合作',
+                'contact-hello': '说你好。',
+                'contact-location': '印度尼西亚，雅加达',
+                'contact-phone': '+62 815 4256 1606',
+                'contact-social': '@dzikral',
+                'footer': '© 2026 Dzikral Isa Fadli'
+            }
+        };
+
+        let currentLang = localStorage.getItem('language') || 'id';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update chat bubble
+            const chatBubble = document.querySelector('.chat-bubble');
+            if (chatBubble) {
+                chatBubble.textContent = translations[lang]['chat-bubble'];
+            }
+        }
+
+        // Language button click handlers
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // Initialize with saved language
+        setLanguage(currentLang);
+    </script>
+</body>
+
+</html>
